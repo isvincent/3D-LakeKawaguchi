@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>河口湖 3D 旅遊導覽</title>
+<meta name="description" content="以真實地形建成的河口湖 3D 旅遊網站：16 個景點、國語語音導覽、交通路線、票價與行程，手機與電腦都能操作。">
+<meta name="theme-color" content="#14304a">
+<meta property="og:title" content="河口湖 3D 旅遊導覽"><meta property="og:description" content="16 個景點、國語語音導覽、交通與行程。"><meta property="og:type" content="website"><meta property="og:image" content="icons/og.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="assets/font/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/"}}</script>
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="河口湖 3D 場景。拖曳旋轉，滾輪或雙指縮放。"></canvas>
+<div id="pins" aria-label="景點標籤"></div>
+<div id="fade" aria-hidden="true"></div>
+
+<header id="plate" class="plate">
+  <button class="nb prev" id="pvS"><small>上一站</small><b></b></button>
+  <div class="now"><h1 id="nmZ">河口湖</h1><p id="nmK">かわぐちこ</p></div>
+  <button class="nb next" id="nxS"><small>下一站</small><b></b></button>
+  <div class="band"><i id="sq"></i></div>
+  <p id="nmE">Lake Kawaguchi</p>
+</header>
+
+<nav id="tools" aria-label="工具">
+  <button id="bHome" class="hot" data-i="home"><span>回到全景</span></button>
+  <button id="bEnv" data-i="sun" aria-expanded="false"><span>時間天氣</span></button>
+  <button id="bMap" data-i="map"><span>交通地圖</span></button>
+  <button id="bPlan" data-i="plan"><span>行程建議</span></button>
+  <button id="bObs" data-i="gauge"><span>觀測儀表</span></button>
+  <button id="bStamp" data-i="stamp"><span>集章</span></button>
+  <button id="bSnd" data-i="sound" aria-pressed="true"><span>聲音</span></button>
+  <button id="bSet" data-i="gear"><span>設定</span></button>
+</nav>
+
+<section id="env" class="pop" hidden aria-label="時間與天氣">
+  <label class="hr">時刻 <output id="hrO">09:00</output><input id="hr" type="range" min="4" max="23" step=".25" value="9"></label>
+  <div class="seg" id="seas" role="group" aria-label="季節"></div>
+  <div class="seg" id="wea" role="group" aria-label="天氣"></div>
+</section>
+
+<aside id="panel" class="panel" aria-label="景點資訊">
+  <button id="pnT" class="grab" aria-expanded="true"><span>收合說明</span></button>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="body" class="body" role="tabpanel" tabindex="0"></div>
+</aside>
+
+<div id="hud" class="hud" aria-label="位置儀表"></div>
+<div id="ride" class="ride" hidden><h2></h2><div class="gs"></div><button id="rideX">離開座位</button></div>
+<div id="stick" hidden><i></i></div>
+<div id="bub" hidden><b></b><p></p></div>
+<div id="tip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<section id="cap" class="cap" hidden aria-label="導覽字幕"><h2 id="capT"></h2><p id="capX" aria-live="polite"></p><i id="capB"></i></section>
+
+<footer id="dock">
+  <div class="play">
+    <button id="bPrev" data-i="prev" aria-label="上一段"></button>
+    <button id="bPlay" data-i="play" aria-label="自動導覽"><span>自動導覽</span></button>
+    <button id="bNext" data-i="next" aria-label="下一段"></button>
+    <button id="bWalk" data-i="walk" aria-pressed="false"><span>步行</span></button>
+  </div>
+  <div class="line" id="line"></div>
+</footer>
+
+<dialog id="dMap" class="dlg wide" aria-label="交通地圖"></dialog>
+<dialog id="dPlan" class="dlg" aria-label="行程建議"></dialog>
+<dialog id="dObs" class="dlg" aria-label="觀測儀表"></dialog>
+<dialog id="dStamp" class="dlg" aria-label="集章"></dialog>
+<dialog id="dSet" class="dlg" aria-label="設定"></dialog>
+
+<div id="intro">
+  <div class="sign">
+    <p class="k">かわぐちこ</p>
+    <h1>河口湖</h1>
+    <p class="e">Kawaguchiko</p>
+    <div class="band"><i></i></div>
+    <div class="nx"><span>新宿<small>Shinjuku</small></span><span>富士山<small>Mt. Fuji</small></span></div>
+  </div>
+  <p class="lead">真實地形上的十六個景點。跟著國語導覽走一圈，或自己動手逛。</p>
+  <div class="go"><button id="go1" disabled>開始自動導覽</button><button id="go2" disabled>自由探索</button></div>
+  <div class="bar"><i id="ld"></i></div><p class="ls" id="ls" role="status">正在載入地形</p>
+</div>
+<noscript>這個網站需要 JavaScript 與 WebGL 2。</noscript>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
